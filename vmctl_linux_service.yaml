@@ -1,0 +1,100 @@
+defaults:
+  image: nobreak-labs/rocky-10
+  cpus: 2
+  memory: 2048
+
+ssh:
+  user: user
+
+vms:
+  - name: selinux
+    networks:
+      - type: hostonly
+        ip: 192.168.153.9
+
+  - name: client
+    networks:
+      - type: hostonly
+        ip: 192.168.153.10
+
+  - name: nfs
+    networks:
+      - type: hostonly
+        ip: 192.168.153.11
+    disks:
+      - name: data
+        size: 10GB
+
+  - name: iscsi
+    networks:
+      - type: hostonly
+        ip: 192.168.153.12
+    disks:
+      - name: data
+        size: 10GB
+
+  - name: db
+    networks:
+      - type: hostonly
+        ip: 192.168.153.13
+
+  - name: db-replica
+    networks:
+      - type: hostonly
+        ip: 192.168.153.14
+
+  - name: dns
+    networks:
+      - type: hostonly
+        ip: 192.168.153.15
+
+  - name: apache
+    networks:
+      - type: hostonly
+        ip: 192.168.153.16
+
+  - name: nginx
+    networks:
+      - type: hostonly
+        ip: 192.168.153.17
+
+  - name: backend1
+    networks:
+      - type: hostonly
+        ip: 192.168.153.18
+
+  - name: backend2
+    networks:
+      - type: hostonly
+        ip: 192.168.153.19
+
+  - name: nginx-proxy
+    networks:
+      - type: hostonly
+        ip: 192.168.153.20
+
+  - name: haproxy
+    networks:
+      - type: hostonly
+        ip: 192.168.153.21
+
+  - name: cockpit
+    networks:
+      - type: hostonly
+        ip: 192.168.153.22
+
+  - name: zabbix
+    memory: 4096
+    networks:
+      - type: hostonly
+        ip: 192.168.153.23
+
+  - name: zabbix-node
+    networks:
+      - type: hostonly
+        ip: 192.168.153.24
+
+  - name: podman
+    networks:
+      - type: hostonly
+        ip: 192.168.153.25
